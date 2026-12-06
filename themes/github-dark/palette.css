@@ -1,0 +1,29 @@
+/* SPDX-License-Identifier: MIT
+ * Unofficial Firefox adaptation of Codex GitHub Dark.
+ * Color reference: https://www.dexthemes.com/github-dark/dark
+ */
+:root {
+  --fx-scheme: dark;
+  --fx-frame: #090c10;
+  --fx-frame-inactive: #0c1016;
+  --fx-canvas: #0d1117;
+  --fx-panel: #161b22;
+  --fx-field: #21262d;
+  --fx-hover: #30363d;
+  --fx-active: #3c444e;
+  --fx-edge: #070a0f;
+  --fx-divider: #3c444e;
+  --fx-control-border: #8b949e;
+  --fx-text: #e6edf3;
+  --fx-muted: #aab4bf;
+  --fx-accent: #58a6ff;
+  --fx-accent-hover: #79b8ff;
+  --fx-accent-active: #a5d6ff;
+  --fx-on-accent: #0d1726;
+  --fx-focus: #58a6ff;
+  --fx-link: #79b8ff;
+  --fx-link-hover: #a5d6ff;
+  --fx-link-active: #c8e1ff;
+  --fx-info: #183858;
+  --fx-tint-base: #0b1b2e;
+}

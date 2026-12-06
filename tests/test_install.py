@@ -122,13 +122,30 @@ class InstallerTests(unittest.TestCase):
         self.assertEqual((output / "userChrome.css").read_bytes(), self.arc_dark["userChrome.css"])
 
     def test_catalog_palettes_cover_every_shared_token(self):
-        self.assertLessEqual({"arc-dark", "absolutely", "absolutely-light"}, self.themes.keys())
+        bundled = {"arc-dark", "absolutely", "absolutely-light", "github-dark", "github-light",
+                   "lobster", "nord", "notion", "notion-light"}
+        self.assertLessEqual(bundled, self.themes.keys())
         for theme in self.themes:
             for entry, css in install.render_theme(theme, self.themes).items():
                 with self.subTest(theme=theme, entry=entry):
                     declared = set(re.findall(rb"(--fx-[a-z-]+):", css))
                     used = set(re.findall(rb"var\((--fx-[a-z-]+)\)", css))
                     self.assertLessEqual(used, declared)
+
+    def test_palette_text_contrast(self):
+        def luminance(hex_color):
+            channels = (int(hex_color[i:i + 2], 16) / 255 for i in (0, 2, 4))
+            linear = [c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4 for c in channels]
+            return sum(channel * weight for channel, weight in zip(linear, (0.2126, 0.7152, 0.0722)))
+
+        pairs = [("text", "canvas"), ("text", "panel"), ("muted", "panel"), ("link", "panel"),
+                 ("on-accent", "accent"), ("on-accent", "accent-hover"), ("on-accent", "accent-active")]
+        for theme, path in self.themes.items():
+            palette = dict(re.findall(r"--fx-([a-z-]+): #([0-9a-fA-F]{6});", path.read_text(encoding="utf-8")))
+            for text, surface in pairs:
+                with self.subTest(theme=theme, text=text, surface=surface):
+                    low, high = sorted((luminance(palette[text]), luminance(palette[surface])))
+                    self.assertGreaterEqual((high + 0.05) / (low + 0.05), 4.5)
 
     def test_unknown_theme_does_not_modify_profile(self):
         with (patch.object(sys, "argv", ["install.py", "install", "../shared", "--profile", str(self.profile)]),

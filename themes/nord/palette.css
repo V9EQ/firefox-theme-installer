@@ -1,0 +1,29 @@
+/* SPDX-License-Identifier: MIT
+ * Unofficial Firefox adaptation of Codex Nord.
+ * Color reference: https://www.dexthemes.com/nord/dark
+ */
+:root {
+  --fx-scheme: dark;
+  --fx-frame: #272c36;
+  --fx-frame-inactive: #2b303a;
+  --fx-canvas: #2e3440;
+  --fx-panel: #353d4b;
+  --fx-field: #3b4252;
+  --fx-hover: #434c5e;
+  --fx-active: #4c566a;
+  --fx-edge: #242830;
+  --fx-divider: #67768b;
+  --fx-control-border: #8d9bb2;
+  --fx-text: #d8dee9;
+  --fx-muted: #acb9cb;
+  --fx-accent: #88c0d0;
+  --fx-accent-hover: #9bd0dc;
+  --fx-accent-active: #b1dbe4;
+  --fx-on-accent: #172633;
+  --fx-focus: #88c0d0;
+  --fx-link: #9dd1df;
+  --fx-link-hover: #b1dbe4;
+  --fx-link-active: #c9e7ed;
+  --fx-info: #344a55;
+  --fx-tint-base: #242830;
+}

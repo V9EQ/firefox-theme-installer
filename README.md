@@ -9,8 +9,14 @@ Install and switch between standalone Firefox themes from one Python script. Eac
 | [`arc-dark`](themes/arc-dark/palette.css) | Slate gray and Arc blue | [Settings](docs/arc-dark.png) |
 | [`absolutely`](themes/absolutely/palette.css) | Coal gray and terracotta | [Settings](docs/absolutely.png) |
 | [`absolutely-light`](themes/absolutely-light/palette.css) | Warm off-white and terracotta | [Settings](docs/absolutely-light.png) |
+| [`github-dark`](themes/github-dark/palette.css) | Blue-black and bright blue | [Settings](docs/github-dark.png) |
+| [`github-light`](themes/github-light/palette.css) | White, cool gray, and saturated blue | [Settings](docs/github-light.png) |
+| [`lobster`](themes/lobster/palette.css) | Deep navy and coral red | [Settings](docs/lobster.png) |
+| [`nord`](themes/nord/palette.css) | Polar blue-gray and frost blue | [Settings](docs/nord.png) |
+| [`notion`](themes/notion/palette.css) | Charcoal and muted blue | [Settings](docs/notion.png) |
+| [`notion-light`](themes/notion-light/palette.css) | White, warm gray, and muted blue | [Settings](docs/notion-light.png) |
 
-Absolutely is an unofficial adaptation of the Codex appearance palette, not an OpenAI product or Firefox add-on.
+The Codex-inspired themes are unofficial Firefox adaptations. Nord and Lobster are available only in dark variants in the referenced catalog.
 
 ## Install or switch themes
 
@@ -67,10 +73,10 @@ Use `uninstall` for a managed installation. It removes the managed styles and im
 
 ## Add a palette
 
-Copy [`themes/arc-dark/palette.css`](themes/arc-dark/palette.css) to `themes/<your-theme-id>/palette.css`. Keep the `:root` rule and its custom property names; change the values. Theme IDs use lowercase letters, digits, and hyphens. The installer picks up the folder automatically and embeds its palette in the shared UI and page styles in [`shared/`](shared/).
+Copy [`themes/arc-dark/palette.css`](themes/arc-dark/palette.css) to `themes/<your-theme-id>/palette.css`. Keep the `:root` rule and its custom property names; use six-digit hex values for colors. Theme IDs use lowercase letters, digits, and hyphens. The installer picks up the folder automatically and embeds its palette in the shared UI and page styles in [`shared/`](shared/).
 
 Run `python -m unittest discover -s tests -v`. When changing the shared CSS, also check the tabs, address bar, app menu, settings, and an unthemed web page. Commit messages follow [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/).
 
 ## Credits and license
 
-The original stylesheets and installer are [MIT-licensed](LICENSE). Arc Dark is inspired by [Arc](https://github.com/jnsh/arc-theme) and [Afnan Khan's Arc Dark Theme](https://addons.mozilla.org/en-US/firefox/addon/arc-dark-theme-we/) ([CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)). The Absolutely palette was referenced from [DexThemes](https://www.dexthemes.com/absolutely/dark). No upstream theme packages, code, or assets are bundled or relicensed. This independent project is not affiliated with Mozilla or OpenAI.
+The original stylesheets and installer are [MIT-licensed](LICENSE). Arc Dark is inspired by [Arc](https://github.com/jnsh/arc-theme) and [Afnan Khan's Arc Dark Theme](https://addons.mozilla.org/en-US/firefox/addon/arc-dark-theme-we/) ([CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)). The Codex-inspired palettes use color references from [DexThemes](https://www.dexthemes.com/), linked in each palette file. No upstream theme packages, code, or assets are bundled or relicensed. This independent project is not affiliated with Mozilla, OpenAI, GitHub, or Notion.

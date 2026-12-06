@@ -1,0 +1,29 @@
+/* SPDX-License-Identifier: MIT
+ * Unofficial Firefox adaptation of Codex Lobster.
+ * Color reference: https://www.dexthemes.com/lobster/dark
+ */
+:root {
+  --fx-scheme: dark;
+  --fx-frame: #111827;
+  --fx-frame-inactive: #151d2c;
+  --fx-canvas: #111827;
+  --fx-panel: #1b2434;
+  --fx-field: #253044;
+  --fx-hover: #324058;
+  --fx-active: #3f4f69;
+  --fx-edge: #0c1320;
+  --fx-divider: #52627a;
+  --fx-control-border: #879ab6;
+  --fx-text: #f3f4f6;
+  --fx-muted: #b9c5d7;
+  --fx-accent: #ff5c5c;
+  --fx-accent-hover: #ff7878;
+  --fx-accent-active: #ff9b9b;
+  --fx-on-accent: #231317;
+  --fx-focus: #ff7878;
+  --fx-link: #ff9494;
+  --fx-link-hover: #ffaeae;
+  --fx-link-active: #ffd0d0;
+  --fx-info: #492b38;
+  --fx-tint-base: #2c1822;
+}

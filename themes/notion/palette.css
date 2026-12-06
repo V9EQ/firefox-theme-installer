@@ -1,0 +1,29 @@
+/* SPDX-License-Identifier: MIT
+ * Unofficial Firefox adaptation of Codex Notion Dark.
+ * Color reference: https://www.dexthemes.com/notion/dark
+ */
+:root {
+  --fx-scheme: dark;
+  --fx-frame: #151515;
+  --fx-frame-inactive: #1b1b1b;
+  --fx-canvas: #191919;
+  --fx-panel: #232323;
+  --fx-field: #2e2e2e;
+  --fx-hover: #393939;
+  --fx-active: #484848;
+  --fx-edge: #111111;
+  --fx-divider: #555555;
+  --fx-control-border: #94928e;
+  --fx-text: #f1f1ef;
+  --fx-muted: #bbb9b5;
+  --fx-accent: #3183d8;
+  --fx-accent-hover: #559be2;
+  --fx-accent-active: #71b0ec;
+  --fx-on-accent: #09121b;
+  --fx-focus: #559be2;
+  --fx-link: #79b5ec;
+  --fx-link-hover: #9bcaf2;
+  --fx-link-active: #bfdef8;
+  --fx-info: #243850;
+  --fx-tint-base: #16222f;
+}

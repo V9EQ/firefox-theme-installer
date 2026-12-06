@@ -1,0 +1,29 @@
+/* SPDX-License-Identifier: MIT
+ * Unofficial Firefox adaptation of Codex Notion Light.
+ * Color reference: https://www.dexthemes.com/notion/light
+ */
+:root {
+  --fx-scheme: light;
+  --fx-frame: #f7f6f3;
+  --fx-frame-inactive: #f3f2ee;
+  --fx-canvas: #ffffff;
+  --fx-panel: #f7f6f3;
+  --fx-field: #fefdfb;
+  --fx-hover: #ebe9e3;
+  --fx-active: #e0ddd5;
+  --fx-edge: #dedbd4;
+  --fx-divider: #b6b1a9;
+  --fx-control-border: #837b72;
+  --fx-text: #37352f;
+  --fx-muted: #625e56;
+  --fx-accent: #3183d8;
+  --fx-accent-hover: #4794e3;
+  --fx-accent-active: #62a6e9;
+  --fx-on-accent: #09121b;
+  --fx-focus: #216bae;
+  --fx-link: #185b9c;
+  --fx-link-hover: #164b80;
+  --fx-link-active: #123b66;
+  --fx-info: #e4f0fb;
+  --fx-tint-base: #202b38;
+}

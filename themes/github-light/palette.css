@@ -1,0 +1,29 @@
+/* SPDX-License-Identifier: MIT
+ * Unofficial Firefox adaptation of Codex GitHub Light.
+ * Color reference: https://www.dexthemes.com/github-light/light
+ */
+:root {
+  --fx-scheme: light;
+  --fx-frame: #f6f8fa;
+  --fx-frame-inactive: #eef1f4;
+  --fx-canvas: #ffffff;
+  --fx-panel: #f6f8fa;
+  --fx-field: #ffffff;
+  --fx-hover: #eaeef2;
+  --fx-active: #dce4ec;
+  --fx-edge: #d0d7de;
+  --fx-divider: #afb8c1;
+  --fx-control-border: #7b8793;
+  --fx-text: #1f2328;
+  --fx-muted: #57606a;
+  --fx-accent: #0969da;
+  --fx-accent-hover: #0757b5;
+  --fx-accent-active: #06488f;
+  --fx-on-accent: #ffffff;
+  --fx-focus: #0969da;
+  --fx-link: #0759b6;
+  --fx-link-hover: #064996;
+  --fx-link-active: #063c78;
+  --fx-info: #ddf4ff;
+  --fx-tint-base: #142940;
+}
