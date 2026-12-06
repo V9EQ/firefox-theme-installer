@@ -15,6 +15,7 @@
                url-prefix("about:processes"),
                url-prefix("about:performance"),
                url-prefix("about:memory"),
+               url("about:privatebrowsing"),
                url("about:home"),
                url("about:newtab"),
                url("chrome://browser/content/blanktab.html"),
@@ -123,6 +124,38 @@
     ::selection {
       background-color: var(--arc-blue) !important;
       color: var(--arc-on-blue) !important;
+    }
+  }
+}
+
+/* Private browsing has its own search styling. Keep the stock privacy badge. */
+@-moz-document url("about:privatebrowsing") {
+  @media (forced-colors: none) and (prefers-contrast: no-preference) {
+    :root.private {
+      background-image: none !important;
+    }
+
+    .private content-search-handoff-ui {
+      --content-search-handoff-ui-background-color: var(--arc-field) !important;
+      --content-search-handoff-ui-color: var(--arc-text) !important;
+      --content-search-handoff-ui-fill: var(--arc-muted) !important;
+      --content-search-handoff-ui-caret-color: var(--arc-text) !important;
+      --content-search-handoff-ui-unfocused-border-color: var(--arc-control-border) !important;
+      --content-search-handoff-ui-fakefocus-border-color: var(--focus-outline-color) !important;
+      --content-search-handoff-ui-fakefocus-box-shadow-inner: var(--arc-blue) !important;
+      --content-search-handoff-ui-fakefocus-box-shadow-outer: color-mix(in srgb, var(--arc-blue) 30%, transparent) !important;
+    }
+
+    .private :is(.text-link, #private-browsing-myths, #private-window-basics, #nova-promo-link):any-link {
+      color: var(--link-color) !important;
+    }
+
+    .private :is(.text-link, #private-browsing-myths, #private-window-basics, #nova-promo-link):any-link:hover {
+      color: var(--link-color-hover) !important;
+    }
+
+    .private :is(.text-link, #private-browsing-myths, #private-window-basics, #nova-promo-link):any-link:active {
+      color: var(--link-color-active) !important;
     }
   }
 }

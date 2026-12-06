@@ -1,6 +1,6 @@
 # Arc Dark for Firefox
 
-An Arc Dark–inspired `userContent.css` for Firefox's built-in pages. Replaces Nova's violet accents with Arc blue and gives Settings, Add-ons, Passwords, and other internal pages a slate-gray palette. It leaves ordinary websites and the browser toolbar alone.
+An Arc Dark–inspired `userContent.css` for Firefox's built-in pages. Replaces Nova's violet accents with Arc blue and gives Settings, Add-ons, Passwords, the private new tab, and other internal pages a slate-gray palette. It leaves ordinary websites and the browser toolbar alone.
 
 ![Firefox Downloads settings with slate-gray panels and a blue selected item](docs/settings.png)
 
@@ -57,7 +57,7 @@ For a manual install, delete the copied stylesheet and remove its import if you 
 
 - The stylesheet was visually checked on Firefox 161.0.1 (Linux). The installer has separate Linux and Windows CI jobs; this is not a claim of visual testing on Windows or support for every Firefox version.
 - If nothing changes, confirm the profile path, stylesheet preference, and that Firefox actually quit. On Windows Store builds, `about:support` may not open the profile folder; try `about:profiles` and use **Root Directory** or select the profile listed by the installer.
-- Forced colors and custom contrast settings take precedence. Some built-in artwork and chosen new-tab wallpapers keep their original colors.
+- Forced colors and custom contrast settings take precedence. Built-in artwork (including the private browsing badge) and chosen new-tab wallpapers keep their original colors.
 - `userContent.css` is an [unsupported Firefox customization](https://support.mozilla.org/en-US/kb/firefox-advanced-customization-and-configuration). Firefox updates can rename internal tokens or selectors. For a bug report, share the Firefox version, OS, affected `about:` URL, and a screenshot with personal details removed. Do not share your profile directory.
 
 ## Contributing
