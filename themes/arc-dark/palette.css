@@ -1,0 +1,29 @@
+/* SPDX-License-Identifier: MIT
+ * Inspired by Arc and Afnan Khan's Arc Dark Theme (CC BY 3.0).
+ * https://addons.mozilla.org/en-US/firefox/addon/arc-dark-theme-we/
+ */
+:root {
+  --fx-scheme: dark;
+  --fx-frame: #2f343f;
+  --fx-frame-inactive: #313742;
+  --fx-canvas: #2f343f;
+  --fx-panel: #383c4a;
+  --fx-field: #404552;
+  --fx-hover: #4b5162;
+  --fx-active: #565e72;
+  --fx-edge: #2b2e39;
+  --fx-divider: #596376;
+  --fx-control-border: #8793a7;
+  --fx-text: #d3dae3;
+  --fx-muted: #afb8c6;
+  --fx-accent: #5294e2;
+  --fx-accent-hover: #70a9ed;
+  --fx-accent-active: #8abaf2;
+  --fx-on-accent: #152334;
+  --fx-focus: #70a9ed;
+  --fx-link: #8abaf2;
+  --fx-link-hover: #a9cfff;
+  --fx-link-active: #c3dfff;
+  --fx-info: #2c4664;
+  --fx-tint-base: #242a34;
+}

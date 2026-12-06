@@ -1,0 +1,29 @@
+/* SPDX-License-Identifier: MIT
+ * Unofficial adaptation of the Absolutely dark palette for Firefox.
+ * Color reference: https://www.dexthemes.com/absolutely/dark
+ */
+:root {
+  --fx-scheme: dark;
+  --fx-frame: #242422;
+  --fx-frame-inactive: #282725;
+  --fx-canvas: #2d2d2b;
+  --fx-panel: #353431;
+  --fx-field: #3e3b37;
+  --fx-hover: #49433e;
+  --fx-active: #554b44;
+  --fx-edge: #222220;
+  --fx-divider: #62564e;
+  --fx-control-border: #9d8e83;
+  --fx-text: #f9f9f7;
+  --fx-muted: #c5bbb3;
+  --fx-accent: #cc7d5e;
+  --fx-accent-hover: #dc9072;
+  --fx-accent-active: #edab90;
+  --fx-on-accent: #241b17;
+  --fx-focus: #dc9072;
+  --fx-link: #eca98d;
+  --fx-link-hover: #f4bca5;
+  --fx-link-active: #f9d0c0;
+  --fx-info: #49372f;
+  --fx-tint-base: #242422;
+}

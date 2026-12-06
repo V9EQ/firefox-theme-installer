@@ -1,0 +1,29 @@
+/* SPDX-License-Identifier: MIT
+ * Unofficial adaptation of the Absolutely light palette for Firefox.
+ * Color reference: https://www.dexthemes.com/absolutely/light
+ */
+:root {
+  --fx-scheme: light;
+  --fx-frame: #f0f0ee;
+  --fx-frame-inactive: #ebeae7;
+  --fx-canvas: #f9f9f7;
+  --fx-panel: #f1efeb;
+  --fx-field: #fdfcf9;
+  --fx-hover: #e8ded7;
+  --fx-active: #ddccc1;
+  --fx-edge: #dcd4ce;
+  --fx-divider: #b8a79b;
+  --fx-control-border: #8d7569;
+  --fx-text: #2d2d2b;
+  --fx-muted: #62534c;
+  --fx-accent: #cc7d5e;
+  --fx-accent-hover: #db9073;
+  --fx-accent-active: #c47355;
+  --fx-on-accent: #241b17;
+  --fx-focus: #a35539;
+  --fx-link: #8a412c;
+  --fx-link-hover: #743520;
+  --fx-link-active: #5e2919;
+  --fx-info: #f2e3d9;
+  --fx-tint-base: #342520;
+}

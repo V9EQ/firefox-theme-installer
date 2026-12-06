@@ -1,0 +1,125 @@
+/* SPDX-License-Identifier: MIT. Shared Firefox UI rules; render via install.py. */
+@-moz-document url("chrome://browser/content/browser.xhtml"),
+               url("chrome://global/content/commonDialog.xhtml"),
+               url("chrome://global/content/selectDialog.xhtml"),
+               url-prefix("chrome://browser/content/sidebar/"),
+               url("chrome://browser/content/places/bookmarksSidebar.xhtml"),
+               url("chrome://browser/content/places/historySidebar.xhtml"),
+               url("chrome://browser/content/syncedtabs/sidebar.html") {
+  @media (forced-colors: none) and (prefers-contrast: no-preference) {
+    /* THEME_PALETTE */
+    :root {
+      color-scheme: var(--fx-scheme) !important;
+      color: var(--fx-text) !important;
+      --text-color: var(--fx-text) !important;
+      --text-color-deemphasized: var(--fx-muted) !important;
+      --color-accent-primary: var(--fx-accent) !important;
+      --color-accent-primary-hover: var(--fx-accent-hover) !important;
+      --color-accent-primary-active: var(--fx-accent-active) !important;
+      --focus-outline-color: var(--fx-focus) !important;
+      --link-color: var(--fx-link) !important;
+      --border-color-interactive: var(--fx-control-border) !important;
+      --button-text-color: var(--fx-text) !important;
+      --button-text-color-primary: var(--fx-on-accent) !important;
+      --button-background-color-hover: var(--fx-hover) !important;
+      --button-background-color-active: var(--fx-active) !important;
+      --button-background-color-muted: var(--fx-field) !important;
+      --background-color-box: var(--fx-panel) !important;
+      --background-color-list-item-hover: var(--fx-hover) !important;
+      --popup-background-color: var(--fx-field) !important;
+      --popup-border-color: var(--fx-edge) !important;
+      --dialog-background-color: var(--fx-panel) !important;
+      --dialog-border-color: var(--fx-divider) !important;
+      --input-background-color: var(--fx-field) !important;
+      --input-text-color: var(--fx-text) !important;
+
+      --sidebar-background-color: var(--fx-panel) !important;
+      --sidebar-text-color: var(--fx-text) !important;
+      --sidebar-border-color: var(--fx-edge) !important;
+      --lwt-sidebar-highlight-background-color: var(--fx-accent) !important;
+      --lwt-sidebar-highlight-text-color: var(--fx-on-accent) !important;
+      --sidebar-box-background: var(--fx-field) !important;
+      --sidebar-box-border-color: var(--fx-divider) !important;
+    }
+  }
+}
+
+@-moz-document url("chrome://browser/content/browser.xhtml") {
+  @media (forced-colors: none) and (prefers-contrast: no-preference) {
+    :root {
+      background-color: var(--fx-frame) !important;
+      --toolbox-background-color: var(--fx-frame) !important;
+      --toolbox-background-color-inactive: var(--fx-frame-inactive) !important;
+      --toolbox-background-image: none !important;
+      --toolbox-background-gradient: none !important;
+      --toolbox-text-color: var(--fx-text) !important;
+      --toolbox-text-color-inactive: var(--fx-muted) !important;
+      --toolbar-background-color: var(--fx-panel) !important;
+      --toolbar-text-color: var(--fx-text) !important;
+      --toolbar-color-scheme: var(--fx-scheme) !important;
+      --toolbarseparator-color: var(--fx-divider) !important;
+      --tabs-navbar-separator-color: var(--fx-edge) !important;
+      --chrome-content-separator-color: var(--fx-edge) !important;
+      --tabpanel-background-color: var(--fx-canvas) !important;
+
+      --tab-background-color-hover: var(--fx-hover) !important;
+      --tab-background-color-selected: var(--fx-hover) !important;
+      --tab-border-color-selected-leading: var(--fx-divider) !important;
+      --tab-border-color-selected-trailing: var(--fx-divider) !important;
+      --tab-text-color: var(--fx-muted) !important;
+      --tab-text-color-hover: var(--fx-text) !important;
+      --tab-text-color-selected: var(--fx-text) !important;
+      --tab-selected-textcolor: var(--fx-text) !important;
+      --tab-icon-fill-loading: var(--fx-accent) !important;
+      --tab-loading-fill: var(--fx-accent) !important;
+      --lwt-tab-line-color: transparent !important;
+
+      --toolbarbutton-icon-fill: var(--fx-text) !important;
+      --toolbarbutton-icon-fill-attention: var(--fx-accent) !important;
+      --toolbarbutton-icon-fill-attention-text: var(--fx-on-accent) !important;
+      --toolbarbutton-background-color-hover: var(--fx-hover) !important;
+      --toolbarbutton-background-color-active: var(--fx-active) !important;
+
+      --toolbar-field-background-color: var(--fx-field) !important;
+      --toolbar-field-background-color-focus: var(--fx-field) !important;
+      --toolbar-field-border-color: var(--fx-edge) !important;
+      --toolbar-field-border-color-focus: var(--fx-focus) !important;
+      --toolbar-field-text-color: var(--fx-text) !important;
+      --toolbar-field-text-color-focus: var(--fx-text) !important;
+      --lwt-toolbar-field-highlight: var(--fx-accent) !important;
+      --lwt-toolbar-field-highlight-text: var(--fx-on-accent) !important;
+      --urlbarview-background-color-hover: var(--fx-hover) !important;
+      --urlbarview-background-color-selected: var(--fx-accent) !important;
+      --urlbarview-text-color-selected: var(--fx-on-accent) !important;
+      --urlbarview-text-color-action: currentColor !important;
+      --urlbarview-text-color-secondary: currentColor !important;
+
+      --panel-background-color: var(--fx-field) !important;
+      --panel-text-color: var(--fx-text) !important;
+      --panel-border-color: var(--fx-edge) !important;
+      --panel-separator-color: var(--fx-divider) !important;
+    }
+
+    /* Keep native window controls, tab layout, and container indicators intact. */
+    #navigator-toolbox {
+      background-color: var(--fx-frame) !important;
+    }
+
+    :root:-moz-window-inactive #navigator-toolbox {
+      background-color: var(--fx-frame-inactive) !important;
+    }
+
+    #nav-bar,
+    #PersonalToolbar {
+      background-color: var(--fx-panel) !important;
+      color: var(--fx-text) !important;
+    }
+
+    /* XUL context menus declare their own colors rather than inheriting them. */
+    menupopup {
+      --panel-background-color: var(--fx-field) !important;
+      --panel-text-color: var(--fx-text) !important;
+      --panel-border-color: var(--fx-edge) !important;
+    }
+  }
+}

@@ -1,0 +1,166 @@
+/* SPDX-License-Identifier: MIT. Shared Firefox UI rules; render via install.py. */
+@-moz-document url-prefix("about:preferences"),
+               url-prefix("about:settings"),
+               url-prefix("about:addons"),
+               url-prefix("about:config"),
+               url-prefix("about:downloads"),
+               url-prefix("about:logins"),
+               url-prefix("about:protections"),
+               url-prefix("about:profiles"),
+               url-prefix("about:support"),
+               url-prefix("about:processes"),
+               url-prefix("about:performance"),
+               url-prefix("about:memory"),
+               url("about:privatebrowsing"),
+               url("about:home"),
+               url("about:newtab"),
+               url("chrome://browser/content/blanktab.html"),
+               url-prefix("chrome://browser/content/preferences/"),
+               url-prefix("chrome://mozapps/content/extensions/") {
+  @media (forced-colors: none) and (prefers-contrast: no-preference) {
+    /* THEME_PALETTE */
+    :root {
+      color-scheme: var(--fx-scheme) !important;
+      accent-color: var(--fx-accent) !important;
+      background-color: var(--fx-canvas) !important;
+      color: var(--fx-text) !important;
+      scrollbar-color: var(--fx-control-border) var(--fx-canvas);
+
+      --background-color-canvas: var(--fx-canvas) !important;
+      --background-color-box: var(--fx-panel) !important;
+      --background-color-box-info: var(--fx-field) !important;
+      --background-color-information: var(--fx-info) !important;
+      --background-color-list-item-hover: var(--fx-hover) !important;
+      --card-background-color: var(--fx-panel) !important;
+      --card-border-color: var(--fx-edge) !important;
+      --card-header-background-color: transparent !important;
+      --popup-background-color: var(--fx-field) !important;
+      --popup-border-color: var(--fx-edge) !important;
+      --panel-background-color: var(--fx-field) !important;
+      --panel-text-color: var(--fx-text) !important;
+      --table-background-color: var(--fx-panel) !important;
+      --table-border-color: var(--fx-divider) !important;
+      --table-row-background-color-alternate: var(--fx-panel) !important;
+      --table-header-text-color: var(--fx-on-accent) !important;
+
+      --text-color: var(--fx-text) !important;
+      --text-color-deemphasized: var(--fx-muted) !important;
+      --text-color-accent-primary-selected: var(--fx-on-accent) !important;
+      --border-color: var(--fx-divider) !important;
+      --border-color-deemphasized: var(--fx-divider) !important;
+      --border-color-interactive: var(--fx-control-border) !important;
+      --border-color-interactive-hover: var(--fx-muted) !important;
+      --border-color-interactive-active: var(--fx-accent-hover) !important;
+      --border-color-interactive-disabled: var(--fx-divider) !important;
+      --border-color-selected: var(--fx-accent) !important;
+
+      --color-accent-primary: var(--fx-accent) !important;
+      --color-accent-primary-hover: var(--fx-accent-hover) !important;
+      --color-accent-primary-active: var(--fx-accent-active) !important;
+      --color-accent-primary-selected: var(--fx-accent) !important;
+      --focus-outline-color: var(--fx-focus) !important;
+      --link-color: var(--fx-link) !important;
+      --link-color-hover: var(--fx-link-hover) !important;
+      --link-color-active: var(--fx-link-active) !important;
+      --link-color-visited: var(--fx-link) !important;
+      --icon-color-information: var(--fx-link) !important;
+
+      --button-background-color: var(--fx-field) !important;
+      --button-background-color-hover: var(--fx-hover) !important;
+      --button-background-color-active: var(--fx-active) !important;
+      --button-background-color-ghost: transparent !important;
+      --button-background-color-muted: var(--fx-field) !important;
+      --button-background-color-muted-hover: var(--fx-hover) !important;
+      --button-background-color-muted-active: var(--fx-active) !important;
+      --button-background-color-primary-disabled: var(--fx-hover) !important;
+      --button-text-color: var(--fx-text) !important;
+      --button-text-color-primary: var(--fx-on-accent) !important;
+      --button-text-color-primary-disabled: var(--fx-muted) !important;
+      --input-background-color: var(--fx-field) !important;
+      --input-text-color: var(--fx-text) !important;
+
+      /* Components that refer to Nova's violet palette directly. */
+      --color-violet-0: color-mix(in srgb, white 88%, var(--fx-accent)) !important;
+      --color-violet-10: color-mix(in srgb, white 72%, var(--fx-accent)) !important;
+      --color-violet-20: var(--fx-accent-hover) !important;
+      --color-violet-30: var(--fx-accent) !important;
+      --color-violet-40: color-mix(in srgb, var(--fx-accent) 90%, var(--fx-tint-base)) !important;
+      --color-violet-50: color-mix(in srgb, var(--fx-accent) 72%, var(--fx-tint-base)) !important;
+      --color-violet-60: color-mix(in srgb, var(--fx-accent) 56%, var(--fx-tint-base)) !important;
+      --color-violet-70: color-mix(in srgb, var(--fx-accent) 36%, var(--fx-tint-base)) !important;
+      --color-violet-80: color-mix(in srgb, var(--fx-accent) 20%, var(--fx-tint-base)) !important;
+      --color-violet-90: color-mix(in srgb, var(--fx-accent) 10%, var(--fx-tint-base)) !important;
+      --color-violet-desaturated-0: var(--fx-text) !important;
+      --color-violet-desaturated-10: color-mix(in srgb, var(--fx-text) 68%, var(--fx-muted)) !important;
+      --color-violet-desaturated-20: color-mix(in srgb, var(--fx-text) 38%, var(--fx-muted)) !important;
+      --color-violet-desaturated-30: var(--fx-muted) !important;
+      --color-violet-desaturated-40: var(--fx-control-border) !important;
+      --color-violet-desaturated-50: var(--fx-hover) !important;
+      --color-violet-desaturated-60: var(--fx-field) !important;
+      --color-violet-desaturated-70: var(--fx-panel) !important;
+      --color-violet-desaturated-80: var(--fx-canvas) !important;
+      --color-violet-desaturated-90: var(--fx-tint-base) !important;
+    }
+
+    ::selection {
+      background-color: var(--fx-accent) !important;
+      color: var(--fx-on-accent) !important;
+    }
+  }
+}
+
+/* Private browsing has its own search styling. Keep the stock privacy badge. */
+@-moz-document url("about:privatebrowsing") {
+  @media (forced-colors: none) and (prefers-contrast: no-preference) {
+    :root.private {
+      background-image: none !important;
+    }
+
+    .private content-search-handoff-ui {
+      --content-search-handoff-ui-background-color: var(--fx-field) !important;
+      --content-search-handoff-ui-color: var(--fx-text) !important;
+      --content-search-handoff-ui-fill: var(--fx-muted) !important;
+      --content-search-handoff-ui-caret-color: var(--fx-text) !important;
+      --content-search-handoff-ui-unfocused-border-color: var(--fx-control-border) !important;
+      --content-search-handoff-ui-fakefocus-border-color: var(--focus-outline-color) !important;
+      --content-search-handoff-ui-fakefocus-box-shadow-inner: var(--fx-accent) !important;
+      --content-search-handoff-ui-fakefocus-box-shadow-outer: color-mix(in srgb, var(--fx-accent) 30%, transparent) !important;
+    }
+
+    .private :is(.text-link, #private-browsing-myths, #private-window-basics, #nova-promo-link):any-link {
+      color: var(--link-color) !important;
+    }
+
+    .private :is(.text-link, #private-browsing-myths, #private-window-basics, #nova-promo-link):any-link:hover {
+      color: var(--link-color-hover) !important;
+    }
+
+    .private :is(.text-link, #private-browsing-myths, #private-window-basics, #nova-promo-link):any-link:active {
+      color: var(--link-color-active) !important;
+    }
+  }
+}
+
+/* Firefox Home has its own token namespace. Keep any chosen wallpaper. */
+@-moz-document url("about:home"), url("about:newtab") {
+  @media (forced-colors: none) and (prefers-contrast: no-preference) {
+    :root {
+      --newtab-background-color: var(--fx-canvas) !important;
+      --newtab-background-color-secondary: var(--fx-panel) !important;
+      --newtab-text-secondary-text: var(--fx-muted) !important;
+      --newtab-text-topic-label-color: var(--fx-link) !important;
+      --newtab-primary-action-background: var(--fx-accent) !important;
+      --newtab-primary-element-active-color: var(--fx-accent-active) !important;
+      --newtab-primary-element-text-color: var(--fx-on-accent) !important;
+      --newtab-element-hover-color: var(--fx-hover) !important;
+      --newtab-element-active-color: var(--fx-active) !important;
+      --newtab-button-static-background: var(--fx-field) !important;
+      --newtab-button-static-hover-background: var(--fx-hover) !important;
+      --newtab-button-static-active-background: var(--fx-active) !important;
+    }
+
+    .search-wrapper content-search-handoff-ui {
+      --content-search-handoff-ui-background-color: var(--fx-field) !important;
+    }
+  }
+}
