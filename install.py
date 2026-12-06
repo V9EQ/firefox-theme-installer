@@ -13,10 +13,11 @@ import stat
 import sys
 import tempfile
 
-SOURCE = Path(__file__).with_name("userContent.css")
-STYLESHEET = "arc-dark-firefox.css"
+STYLESHEETS = {
+    "userContent.css": ("arc-dark-firefox.css", b"/* Arc Dark for Firefox's built-in pages."),
+    "userChrome.css": ("arc-dark-firefox-chrome.css", b"/* Arc Dark for the Firefox toolbar"),
+}
 OWNER = b"/* arc-dark-firefox: managed by install.py */\n"
-MANUAL = b"/* Arc Dark for Firefox's built-in pages."
 PREF = "toolkit.legacyUserProfileCustomizations.stylesheets"
 CSS_START = b"/* BEGIN arc-dark-firefox */"
 CSS_END = b"/* END arc-dark-firefox */"
@@ -102,15 +103,15 @@ def remove_block(data: bytes, start: bytes, end: bytes) -> bytes:
     return before + after
 
 
-def update_file(data: bytes, *, css: bool, install: bool) -> bytes:
-    prefix, content = split_preamble(data, css)
-    start, end = (CSS_START, CSS_END) if css else (JS_START, JS_END)
+def update_file(data: bytes, *, install: bool, stylesheet: str | None = None) -> bytes:
+    prefix, content = split_preamble(data, stylesheet is not None)
+    start, end = (CSS_START, CSS_END) if stylesheet is not None else (JS_START, JS_END)
     content = remove_block(content, start, end)
     if not install:
         return prefix + content
     newline = b"\r\n" if b"\r\n" in data else b"\n"
-    if css:
-        return prefix + newline.join((start, f'@import url("{STYLESHEET}");'.encode(), end, b"")) + content
+    if stylesheet is not None:
+        return prefix + newline.join((start, f'@import url("{stylesheet}");'.encode(), end, b"")) + content
     preference = f'user_pref("{PREF}", true);'.encode()
     separator = newline if content and not content.endswith(b"\n") else b""
     marker = start + (NO_EOF_NEWLINE if separator else b"")
@@ -141,23 +142,29 @@ def change_profile(profile: Path, *, install: bool) -> None:
     chrome = profile / "chrome"
     if chrome.is_symlink():
         raise ValueError(f"Refusing to edit a symbolic link: {chrome}. Use manual installation.")
-    css_path, js_path, theme_path = chrome / "userContent.css", profile / "user.js", chrome / STYLESHEET
-    css, js, theme = map(read_file, (css_path, js_path, theme_path))
-    if theme_path.exists() and not theme.startswith(OWNER):
-        raise ValueError(f"Not managed by this installer: {theme_path}. Move it before continuing.")
-    if install:
-        unmanaged_css = remove_block(split_preamble(css, True)[1], CSS_START, CSS_END)
-        if MANUAL in unmanaged_css or STYLESHEET.encode() in unmanaged_css:
-            raise ValueError("An unmanaged copy of Arc Dark is already in userContent.css. "
-                             "Remove only its rules or import first.")
-    new_css = update_file(css, css=True, install=install)
-    new_js = update_file(js, css=False, install=install)
-    if install:
-        write_file(theme_path, theme, OWNER + SOURCE.read_bytes())
-    write_file(css_path, css, new_css)
-    write_file(js_path, js, new_js)
-    if not install:
-        write_file(theme_path, theme, b"")
+    configs, payloads = [], []
+    for entry, (stylesheet, manual_marker) in STYLESHEETS.items():
+        css_path, theme_path = chrome / entry, chrome / stylesheet
+        css, theme = map(read_file, (css_path, theme_path))
+        if theme_path.exists() and not theme.startswith(OWNER):
+            raise ValueError(f"Not managed by this installer: {theme_path}. Move it before continuing.")
+        if install:
+            unmanaged_css = remove_block(split_preamble(css, True)[1], CSS_START, CSS_END)
+            if manual_marker in unmanaged_css or stylesheet.encode() in unmanaged_css:
+                raise ValueError(f"An unmanaged copy of Arc Dark is already in {entry}. "
+                                 "Remove only its rules or import first.")
+        new_css = update_file(css, install=install, stylesheet=stylesheet)
+        new_theme = OWNER + Path(__file__).with_name(entry).read_bytes() if install else b""
+        configs.append((css_path, css, new_css))
+        payloads.append((theme_path, theme, new_theme))
+    js_path = profile / "user.js"
+    js = read_file(js_path)
+    configs.append((js_path, js, update_file(js, install=install)))
+
+    # Preflight both entry points before changing any files. Write payloads before
+    # adding imports, or remove imports first on uninstall.
+    for change in (payloads + configs if install else configs + payloads):
+        write_file(*change)
 
 
 def main() -> int:

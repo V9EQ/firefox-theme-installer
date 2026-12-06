@@ -1,0 +1,144 @@
+/* Arc Dark for the Firefox toolbar and other browser UI.
+ * SPDX-License-Identifier: MIT
+ * Keep the shared colors in sync with userContent.css.
+ */
+@-moz-document url("chrome://browser/content/browser.xhtml"),
+               url("chrome://global/content/commonDialog.xhtml"),
+               url("chrome://global/content/selectDialog.xhtml"),
+               url-prefix("chrome://browser/content/sidebar/"),
+               url("chrome://browser/content/places/bookmarksSidebar.xhtml"),
+               url("chrome://browser/content/places/historySidebar.xhtml"),
+               url("chrome://browser/content/syncedtabs/sidebar.html") {
+  @media (forced-colors: none) and (prefers-contrast: no-preference) {
+    :root {
+      --arc-frame: #2f343f;
+      --arc-frame-inactive: #313742;
+      --arc-panel: #383c4a;
+      --arc-field: #404552;
+      --arc-hover: #4b5162;
+      --arc-active: #565e72;
+      --arc-edge: #2b2e39;
+      --arc-divider: #596376;
+      --arc-control-border: #8793a7;
+      --arc-text: #d3dae3;
+      --arc-muted: #afb8c6;
+      --arc-blue: #5294e2;
+      --arc-blue-hover: #70a9ed;
+      --arc-blue-active: #8abaf2;
+      --arc-on-blue: #152334;
+      --arc-link: #8abaf2;
+
+      color-scheme: dark !important;
+      color: var(--arc-text) !important;
+      --text-color: var(--arc-text) !important;
+      --text-color-deemphasized: var(--arc-muted) !important;
+      --color-accent-primary: var(--arc-blue) !important;
+      --color-accent-primary-hover: var(--arc-blue-hover) !important;
+      --color-accent-primary-active: var(--arc-blue-active) !important;
+      --focus-outline-color: var(--arc-blue-hover) !important;
+      --link-color: var(--arc-link) !important;
+      --border-color-interactive: var(--arc-control-border) !important;
+      --button-text-color: var(--arc-text) !important;
+      --button-text-color-primary: var(--arc-on-blue) !important;
+      --button-background-color-hover: var(--arc-hover) !important;
+      --button-background-color-active: var(--arc-active) !important;
+      --button-background-color-muted: var(--arc-field) !important;
+      --background-color-box: var(--arc-panel) !important;
+      --background-color-list-item-hover: var(--arc-hover) !important;
+      --popup-background-color: var(--arc-field) !important;
+      --popup-border-color: var(--arc-edge) !important;
+      --dialog-background-color: var(--arc-panel) !important;
+      --dialog-border-color: var(--arc-divider) !important;
+      --input-background-color: var(--arc-field) !important;
+      --input-text-color: var(--arc-text) !important;
+
+      --sidebar-background-color: var(--arc-panel) !important;
+      --sidebar-text-color: var(--arc-text) !important;
+      --sidebar-border-color: var(--arc-edge) !important;
+      --lwt-sidebar-highlight-background-color: var(--arc-blue) !important;
+      --lwt-sidebar-highlight-text-color: var(--arc-on-blue) !important;
+      --sidebar-box-background: var(--arc-field) !important;
+      --sidebar-box-border-color: var(--arc-divider) !important;
+    }
+  }
+}
+
+@-moz-document url("chrome://browser/content/browser.xhtml") {
+  @media (forced-colors: none) and (prefers-contrast: no-preference) {
+    :root {
+      background-color: var(--arc-frame) !important;
+      --toolbox-background-color: var(--arc-frame) !important;
+      --toolbox-background-color-inactive: var(--arc-frame-inactive) !important;
+      --toolbox-background-image: none !important;
+      --toolbox-background-gradient: none !important;
+      --toolbox-text-color: var(--arc-text) !important;
+      --toolbox-text-color-inactive: var(--arc-muted) !important;
+      --toolbar-background-color: var(--arc-panel) !important;
+      --toolbar-text-color: var(--arc-text) !important;
+      --toolbar-color-scheme: dark !important;
+      --toolbarseparator-color: var(--arc-divider) !important;
+      --tabs-navbar-separator-color: var(--arc-edge) !important;
+      --chrome-content-separator-color: var(--arc-edge) !important;
+      --tabpanel-background-color: var(--arc-frame) !important;
+
+      --tab-background-color-hover: var(--arc-hover) !important;
+      --tab-background-color-selected: var(--arc-hover) !important;
+      --tab-border-color-selected-leading: var(--arc-divider) !important;
+      --tab-border-color-selected-trailing: var(--arc-divider) !important;
+      --tab-text-color: var(--arc-muted) !important;
+      --tab-text-color-hover: var(--arc-text) !important;
+      --tab-text-color-selected: var(--arc-text) !important;
+      --tab-selected-textcolor: var(--arc-text) !important;
+      --tab-icon-fill-loading: var(--arc-blue) !important;
+      --tab-loading-fill: var(--arc-blue) !important;
+      --lwt-tab-line-color: transparent !important;
+
+      --toolbarbutton-icon-fill: var(--arc-text) !important;
+      --toolbarbutton-icon-fill-attention: var(--arc-blue) !important;
+      --toolbarbutton-icon-fill-attention-text: var(--arc-on-blue) !important;
+      --toolbarbutton-background-color-hover: var(--arc-hover) !important;
+      --toolbarbutton-background-color-active: var(--arc-active) !important;
+
+      --toolbar-field-background-color: var(--arc-field) !important;
+      --toolbar-field-background-color-focus: var(--arc-field) !important;
+      --toolbar-field-border-color: var(--arc-edge) !important;
+      --toolbar-field-border-color-focus: var(--arc-blue) !important;
+      --toolbar-field-text-color: var(--arc-text) !important;
+      --toolbar-field-text-color-focus: var(--arc-text) !important;
+      --lwt-toolbar-field-highlight: var(--arc-blue) !important;
+      --lwt-toolbar-field-highlight-text: var(--arc-on-blue) !important;
+      --urlbarview-background-color-hover: var(--arc-hover) !important;
+      --urlbarview-background-color-selected: var(--arc-blue) !important;
+      --urlbarview-text-color-selected: var(--arc-on-blue) !important;
+      --urlbarview-text-color-action: currentColor !important;
+      --urlbarview-text-color-secondary: currentColor !important;
+
+      --panel-background-color: var(--arc-field) !important;
+      --panel-text-color: var(--arc-text) !important;
+      --panel-border-color: var(--arc-edge) !important;
+      --panel-separator-color: var(--arc-divider) !important;
+    }
+
+    /* Keep native window controls, tab layout, and container indicators intact. */
+    #navigator-toolbox {
+      background-color: var(--arc-frame) !important;
+    }
+
+    :root:-moz-window-inactive #navigator-toolbox {
+      background-color: var(--arc-frame-inactive) !important;
+    }
+
+    #nav-bar,
+    #PersonalToolbar {
+      background-color: var(--arc-panel) !important;
+      color: var(--arc-text) !important;
+    }
+
+    /* XUL context menus declare their own colors rather than inheriting them. */
+    menupopup {
+      --panel-background-color: var(--arc-field) !important;
+      --panel-text-color: var(--arc-text) !important;
+      --panel-border-color: var(--arc-edge) !important;
+    }
+  }
+}
