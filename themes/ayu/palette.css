@@ -1,0 +1,29 @@
+/* SPDX-License-Identifier: MIT
+ * Unofficial Firefox adaptation of Codex Ayu.
+ * Color reference: https://www.dexthemes.com/ayu/dark
+ */
+:root {
+  --fx-scheme: dark;
+  --fx-frame: #070a0f;
+  --fx-frame-inactive: #090d15;
+  --fx-canvas: #0b0e14;
+  --fx-panel: #11151e;
+  --fx-field: #171d28;
+  --fx-hover: #222b3b;
+  --fx-active: #293649;
+  --fx-edge: #060810;
+  --fx-divider: #39465c;
+  --fx-control-border: #7d8da8;
+  --fx-text: #bfbdb6;
+  --fx-muted: #a2a9b2;
+  --fx-accent: #e6b450;
+  --fx-accent-hover: #edc16c;
+  --fx-accent-active: #f3cc84;
+  --fx-on-accent: #1b1409;
+  --fx-focus: #e6b450;
+  --fx-link: #ecc77b;
+  --fx-link-hover: #f3d595;
+  --fx-link-active: #f9e4b7;
+  --fx-info: #3a3021;
+  --fx-tint-base: #261d12;
+}

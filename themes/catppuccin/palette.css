@@ -1,0 +1,29 @@
+/* SPDX-License-Identifier: MIT
+ * Unofficial Firefox adaptation of Codex Catppuccin (Mocha).
+ * Color reference: https://www.dexthemes.com/catppuccin/dark
+ */
+:root {
+  --fx-scheme: dark;
+  --fx-frame: #181825;
+  --fx-frame-inactive: #1b1b2a;
+  --fx-canvas: #1e1e2e;
+  --fx-panel: #26263a;
+  --fx-field: #313244;
+  --fx-hover: #45475a;
+  --fx-active: #585b70;
+  --fx-edge: #14141f;
+  --fx-divider: #585b70;
+  --fx-control-border: #9399b2;
+  --fx-text: #cdd6f4;
+  --fx-muted: #bac2de;
+  --fx-accent: #cba6f7;
+  --fx-accent-hover: #d7b8fb;
+  --fx-accent-active: #e3cbfd;
+  --fx-on-accent: #21172b;
+  --fx-focus: #cba6f7;
+  --fx-link: #d8bfff;
+  --fx-link-hover: #e3cbfd;
+  --fx-link-active: #eee1ff;
+  --fx-info: #3c3355;
+  --fx-tint-base: #221a33;
+}

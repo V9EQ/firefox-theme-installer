@@ -1,0 +1,29 @@
+/* SPDX-License-Identifier: MIT
+ * Unofficial Firefox adaptation of Codex Catppuccin (Latte).
+ * Color reference: https://www.dexthemes.com/catppuccin/light
+ */
+:root {
+  --fx-scheme: light;
+  --fx-frame: #e6e9ef;
+  --fx-frame-inactive: #e1e4eb;
+  --fx-canvas: #eff1f5;
+  --fx-panel: #f8f8fb;
+  --fx-field: #ffffff;
+  --fx-hover: #e1e4ef;
+  --fx-active: #d6d9e6;
+  --fx-edge: #dce0e8;
+  --fx-divider: #a5a9b8;
+  --fx-control-border: #7c8299;
+  --fx-text: #4c4f69;
+  --fx-muted: #5c5f77;
+  --fx-accent: #8839ef;
+  --fx-accent-hover: #762ad8;
+  --fx-accent-active: #6321bd;
+  --fx-on-accent: #ffffff;
+  --fx-focus: #762ad8;
+  --fx-link: #6827c4;
+  --fx-link-hover: #5620a5;
+  --fx-link-active: #471b8b;
+  --fx-info: #e7dafa;
+  --fx-tint-base: #302044;
+}

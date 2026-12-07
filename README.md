@@ -9,6 +9,10 @@ Install and switch between standalone Firefox themes from one Python script. Eac
 | [`arc-dark`](themes/arc-dark/palette.css) | Slate gray and Arc blue | [Settings](docs/arc-dark.png) |
 | [`absolutely`](themes/absolutely/palette.css) | Coal gray and terracotta | [Settings](docs/absolutely.png) |
 | [`absolutely-light`](themes/absolutely-light/palette.css) | Warm off-white and terracotta | [Settings](docs/absolutely-light.png) |
+| [`ayu`](themes/ayu/palette.css) | Near-black and amber | [Settings](docs/ayu.png) |
+| [`catppuccin`](themes/catppuccin/palette.css) | Mocha: dark slate and mauve | [Settings](docs/catppuccin.png) |
+| [`catppuccin-light`](themes/catppuccin-light/palette.css) | Latte: pale gray and mauve | [Settings](docs/catppuccin-light.png) |
+| [`dracula`](themes/dracula/palette.css) | Deep gray-violet and bright pink | [Settings](docs/dracula.png) |
 | [`github-dark`](themes/github-dark/palette.css) | Blue-black and bright blue | [Settings](docs/github-dark.png) |
 | [`github-light`](themes/github-light/palette.css) | White, cool gray, and saturated blue | [Settings](docs/github-light.png) |
 | [`lobster`](themes/lobster/palette.css) | Deep navy and coral red | [Settings](docs/lobster.png) |
@@ -16,7 +20,7 @@ Install and switch between standalone Firefox themes from one Python script. Eac
 | [`notion`](themes/notion/palette.css) | Charcoal and muted blue | [Settings](docs/notion.png) |
 | [`notion-light`](themes/notion-light/palette.css) | White, warm gray, and muted blue | [Settings](docs/notion-light.png) |
 
-The Codex-inspired themes are unofficial Firefox adaptations. Nord and Lobster are available only in dark variants in the referenced catalog.
+The Codex-inspired themes are unofficial Firefox adaptations. Ayu, Dracula, Lobster, and Nord are dark-only in the referenced catalog.
 
 ## Install or switch themes
 

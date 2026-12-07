@@ -122,8 +122,8 @@ class InstallerTests(unittest.TestCase):
         self.assertEqual((output / "userChrome.css").read_bytes(), self.arc_dark["userChrome.css"])
 
     def test_catalog_palettes_cover_every_shared_token(self):
-        bundled = {"arc-dark", "absolutely", "absolutely-light", "github-dark", "github-light",
-                   "lobster", "nord", "notion", "notion-light"}
+        bundled = {"absolutely", "absolutely-light", "arc-dark", "ayu", "catppuccin", "catppuccin-light",
+                   "dracula", "github-dark", "github-light", "lobster", "nord", "notion", "notion-light"}
         self.assertLessEqual(bundled, self.themes.keys())
         for theme in self.themes:
             for entry, css in install.render_theme(theme, self.themes).items():
