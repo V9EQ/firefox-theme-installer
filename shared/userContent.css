@@ -1,5 +1,5 @@
 /* SPDX-License-Identifier: MIT. Shared Firefox UI rules; render via install.py. */
-/* Match HTTP status pages explicitly; keep certificate and TLS warnings unthemed. */
+/* Match common network failures explicitly; keep security warnings unthemed. */
 @-moz-document url-prefix("about:preferences"),
                url-prefix("about:settings"),
                url-prefix("about:addons"),
@@ -17,6 +17,14 @@
                url("about:newtab"),
                url-prefix("about:neterror?e=httpErrorPage&"),
                url-prefix("about:neterror?e=serverError&"),
+               url-prefix("about:neterror?e=dnsNotFound&"),
+               url-prefix("about:neterror?e=connectionFailure&"),
+               url-prefix("about:neterror?e=netInterrupt&"),
+               url-prefix("about:neterror?e=netOffline&"),
+               url-prefix("about:neterror?e=netReset&"),
+               url-prefix("about:neterror?e=netTimeout&"),
+               url-prefix("about:neterror?e=proxyConnectFailure&"),
+               url-prefix("about:neterror?e=proxyResolveFailure&"),
                url("chrome://browser/content/blanktab.html"),
                url-prefix("chrome://browser/content/preferences/"),
                url-prefix("chrome://mozapps/content/extensions/") {
