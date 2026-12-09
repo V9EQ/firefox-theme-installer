@@ -1,4 +1,5 @@
 /* SPDX-License-Identifier: MIT. Shared Firefox UI rules; render via install.py. */
+/* Match HTTP status pages explicitly; keep certificate and TLS warnings unthemed. */
 @-moz-document url-prefix("about:preferences"),
                url-prefix("about:settings"),
                url-prefix("about:addons"),
@@ -14,6 +15,8 @@
                url("about:privatebrowsing"),
                url("about:home"),
                url("about:newtab"),
+               url-prefix("about:neterror?e=httpErrorPage&"),
+               url-prefix("about:neterror?e=serverError&"),
                url("chrome://browser/content/blanktab.html"),
                url-prefix("chrome://browser/content/preferences/"),
                url-prefix("chrome://mozapps/content/extensions/") {
