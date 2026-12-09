@@ -2,6 +2,7 @@
 @-moz-document url("chrome://browser/content/browser.xhtml"),
                url("chrome://global/content/commonDialog.xhtml"),
                url("chrome://global/content/selectDialog.xhtml"),
+               url("chrome://browser/content/places/bookmarkProperties.xhtml"),
                url-prefix("chrome://browser/content/sidebar/"),
                url("chrome://browser/content/places/bookmarksSidebar.xhtml"),
                url("chrome://browser/content/places/historySidebar.xhtml"),
@@ -40,6 +41,15 @@
       --lwt-sidebar-highlight-text-color: var(--fx-on-accent) !important;
       --sidebar-box-background: var(--fx-field) !important;
       --sidebar-box-border-color: var(--fx-divider) !important;
+    }
+
+    /* The bookmark editor is a separate document and paints its own surface. */
+    #bookmarkproperties {
+      background-color: var(--fx-panel) !important;
+    }
+
+    #bookmarkpropertiesdialog input[type="text"] {
+      background-color: var(--fx-field) !important;
     }
   }
 }
